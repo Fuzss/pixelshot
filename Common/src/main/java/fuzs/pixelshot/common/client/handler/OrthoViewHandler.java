@@ -78,7 +78,6 @@ public class OrthoViewHandler {
     private boolean freezeControls;
 
     private @Nullable CameraType oldCameraType;
-    private boolean hudHidden;
 
     public static void onRegisterKeyMappings(KeyMappingsContext context) {
         context.registerKeyMapping(KEY_TOGGLE_VIEW, KeyActivationContext.GAME);
@@ -185,7 +184,6 @@ public class OrthoViewHandler {
             this.oldCameraType = minecraft.options.getCameraType();
             minecraft.options.setCameraType(CameraType.FIRST_PERSON);
         }
-        this.hudHidden = this.isActive;
     }
 
     public void onAfterExtractFrame(Minecraft minecraft) {
@@ -195,7 +193,6 @@ public class OrthoViewHandler {
                 this.oldCameraType = null;
             }
         }
-        this.hudHidden = false;
     }
 
     public void onSetupFog(Camera camera, float partialTick, @Nullable FogEnvironment fogEnvironment, FogType fogType, FogData fogData) {
@@ -241,10 +238,6 @@ public class OrthoViewHandler {
 
     public boolean isActive() {
         return this.isActive;
-    }
-
-    public boolean isHudHidden() {
-        return this.hudHidden;
     }
 
     public boolean followPlayerView() {

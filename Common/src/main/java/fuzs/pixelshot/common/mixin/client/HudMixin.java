@@ -18,10 +18,16 @@ abstract class HudMixin {
     @Shadow
     @Final
     private Minecraft minecraft;
+    @Shadow
+    private boolean isHidden;
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    public void extractRenderState$hideHud(GuiGraphicsExtractor graphics, CallbackInfo callback) {
-        if (!OrthoViewHandler.INSTANCE.isHudHidden()) {
+    public void extractRenderState$extractOverlay(GuiGraphicsExtractor graphics, CallbackInfo callback) {
+        if (!OrthoViewHandler.INSTANCE.isActive()) {
+            return;
+        }
+
+        if (this.isHidden) {
             return;
         }
 
@@ -30,17 +36,8 @@ abstract class HudMixin {
         callback.cancel();
     }
 
-    @Inject(method = "extractRenderState", at = @At("RETURN"))
-    public void extractRenderState$extractOverlay(GuiGraphicsExtractor graphics, CallbackInfo callback) {
-        if (OrthoViewHandler.INSTANCE.isHudHidden()) {
-            return;
-        }
-
-        OrthoOverlayHandler.INSTANCE.extractOverlay(graphics);
-    }
-
     @ModifyReturnValue(method = "isHidden", at = @At("RETURN"))
     public boolean isHidden$includeHudHidden(boolean original) {
-        return original || OrthoViewHandler.INSTANCE.isHudHidden();
+        return original || OrthoViewHandler.INSTANCE.isActive();
     }
 }
