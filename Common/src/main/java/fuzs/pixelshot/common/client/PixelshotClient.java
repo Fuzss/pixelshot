@@ -8,7 +8,6 @@ import fuzs.puzzleslib.common.api.client.core.v1.context.KeyMappingsContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientInputEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.entity.player.ClientPlayerNetworkEvents;
-import fuzs.puzzleslib.common.api.client.event.v1.gui.RenderGuiEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ComputeCameraAnglesCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ComputeFieldOfViewCallback;
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.FogEvents;
@@ -27,7 +26,6 @@ public class PixelshotClient implements ClientModConstructor {
         FogEvents.SETUP.register(OrthoViewHandler.INSTANCE::onSetupFog);
         ClientPlayerNetworkEvents.JOIN.register(OrthoViewHandler.INSTANCE::onPlayerJoin);
         ClientTickEvents.START.register(OrthoOverlayHandler.INSTANCE::onStartClientTick);
-        RenderGuiEvents.AFTER.register(OrthoOverlayHandler.INSTANCE::onAfterRenderGui);
         ClientInputEvents.KEY_PRESS.register(ScreenshotHandler.INSTANCE::onKeyPress);
     }
 

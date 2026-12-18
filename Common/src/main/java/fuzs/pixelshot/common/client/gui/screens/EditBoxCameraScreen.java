@@ -3,7 +3,7 @@ package fuzs.pixelshot.common.client.gui.screens;
 import fuzs.pixelshot.common.Pixelshot;
 import fuzs.pixelshot.common.client.handler.OrthoOverlayHandler;
 import fuzs.pixelshot.common.client.handler.OrthoViewHandler;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import net.minecraft.client.GameNarrator;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.*;
@@ -83,7 +83,7 @@ public class EditBoxCameraScreen extends AbstractCameraScreen {
                     consumer.accept(supplier.get() + getCurrentIncrement());
                     editBox.setValue(String.valueOf(OrthoViewHandler.roundValue(supplier.get())));
                 });
-        TooltipBuilder.create().setLines(getCurrentTooltipLines('+')).build(addWidget);
+        TooltipBuilder.create().messages(getCurrentTooltipLines('+')).build(addWidget);
         widgets.add(addWidget);
         AbstractWidget subtractWidget = new ImageButton(this.width / 2 + 134,
                 rowHeight + 10,
@@ -94,7 +94,7 @@ public class EditBoxCameraScreen extends AbstractCameraScreen {
                     consumer.accept(supplier.get() - getCurrentIncrement());
                     editBox.setValue(String.valueOf(OrthoViewHandler.roundValue(supplier.get())));
                 });
-        TooltipBuilder.create().setLines(getCurrentTooltipLines('-')).build(subtractWidget);
+        TooltipBuilder.create().messages(getCurrentTooltipLines('-')).build(subtractWidget);
         widgets.add(subtractWidget);
         widgets.add(this.createResetButton(rowHeight, () -> {
             consumer.accept(component.getDefaultValue());

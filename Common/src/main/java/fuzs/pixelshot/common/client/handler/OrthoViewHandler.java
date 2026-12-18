@@ -78,7 +78,7 @@ public class OrthoViewHandler {
     private boolean freezeControls;
 
     private @Nullable CameraType oldCameraType;
-    private boolean restoreHud;
+    private boolean hudHidden;
 
     public static void onRegisterKeyMappings(KeyMappingsContext context) {
         context.registerKeyMapping(KEY_TOGGLE_VIEW, KeyActivationContext.GAME);
@@ -162,7 +162,7 @@ public class OrthoViewHandler {
             return;
         }
 
-        float rotationStep = Mth.clamp(this.zoom, ROTATION_STEP_MIN, ROTATION_STEP_MAX) * STEP_MULTIPLIER;
+        float rotationStep = Math.clamp(this.zoom, ROTATION_STEP_MIN, ROTATION_STEP_MAX) * STEP_MULTIPLIER;
         if (KEY_ROTATE_LEFT.isDown()) {
             this.setYRot(this.yRot + rotationStep);
         }
@@ -184,13 +184,8 @@ public class OrthoViewHandler {
         if (this.isActive) {
             this.oldCameraType = minecraft.options.getCameraType();
             minecraft.options.setCameraType(CameraType.FIRST_PERSON);
-            if (!minecraft.gui.hud.isHidden()) {
-                this.restoreHud = true;
-                minecraft.gui.hud.toggle();
-            } else {
-                this.restoreHud = false;
-            }
         }
+        this.hudHidden = this.isActive;
     }
 
     public void onAfterExtractFrame(Minecraft minecraft) {
@@ -199,13 +194,8 @@ public class OrthoViewHandler {
                 minecraft.options.setCameraType(this.oldCameraType);
                 this.oldCameraType = null;
             }
-
-            if (this.restoreHud && minecraft.gui.hud.isHidden()) {
-                minecraft.gui.hud.toggle();
-            }
-
-            this.restoreHud = false;
         }
+        this.hudHidden = false;
     }
 
     public void onSetupFog(Camera camera, float partialTick, @Nullable FogEnvironment fogEnvironment, FogType fogType, FogData fogData) {
@@ -253,6 +243,10 @@ public class OrthoViewHandler {
         return this.isActive;
     }
 
+    public boolean isHudHidden() {
+        return this.hudHidden;
+    }
+
     public boolean followPlayerView() {
         return this.followPlayerView;
     }
@@ -290,11 +284,11 @@ public class OrthoViewHandler {
     }
 
     public void setZoom(float zoom) {
-        this.zoom = Mth.clamp(zoom, ZOOM_MIN, ZOOM_MAX);
+        this.zoom = Math.clamp(zoom, ZOOM_MIN, ZOOM_MAX);
     }
 
     public void setXRot(float xRot) {
-        this.xRot = Mth.clamp(xRot, X_ROTATION_MIN, X_ROTATION_MAX);
+        this.xRot = Math.clamp(xRot, X_ROTATION_MIN, X_ROTATION_MAX);
     }
 
     public void setYRot(float yRot) {

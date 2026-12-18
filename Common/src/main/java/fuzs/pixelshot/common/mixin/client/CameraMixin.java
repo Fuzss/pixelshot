@@ -1,5 +1,6 @@
 package fuzs.pixelshot.common.mixin.client;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import fuzs.pixelshot.common.client.handler.OrthoViewHandler;
 import fuzs.pixelshot.common.client.handler.ScreenshotHandler;
 import net.minecraft.client.Camera;
@@ -13,7 +14,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Camera.class)
 abstract class CameraMixin {
@@ -21,11 +21,15 @@ abstract class CameraMixin {
     @Final
     private Minecraft minecraft;
 
-    @Inject(method = "createProjectionMatrixForCulling", at = @At("RETURN"))
-    private void createProjectionMatrixForCulling(CallbackInfoReturnable<Matrix4f> callback) {
+    @ModifyExpressionValue(method = "createCullFrustum",
+                            at = @At(value = "INVOKE",
+                                     target = "Lorg/joml/Matrix4f;perspective(FFFFZ)Lorg/joml/Matrix4f;"))
+    private Matrix4f createCullFrustum(Matrix4f projectionMatrix) {
         if (OrthoViewHandler.INSTANCE.isActive()) {
-            OrthoViewHandler.INSTANCE.applyProjectionMatrix(callback.getReturnValue(), this.minecraft, 1.0F, true);
+            OrthoViewHandler.INSTANCE.applyProjectionMatrix(projectionMatrix, this.minecraft, 1.0F, true);
         }
+
+        return projectionMatrix;
     }
 
     @Inject(method = "extractRenderState", at = @At("RETURN"))

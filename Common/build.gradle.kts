@@ -13,6 +13,7 @@ multiloader {
             "CloudRendererMixin",
             "FrustumMixin",
             "GameRendererMixin",
+            "HudMixin",
             "MinecraftMixin",
             "ScreenEffectRendererMixin"
         )

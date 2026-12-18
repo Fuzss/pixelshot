@@ -4,7 +4,6 @@ import com.google.common.base.Strings;
 import fuzs.pixelshot.common.Pixelshot;
 import fuzs.puzzleslib.common.api.util.v1.ComponentHelper;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -59,13 +58,13 @@ public class OrthoOverlayHandler {
         return newValue - oldValue > 0.0F ? POSITIVE_COLOR : NEGATIVE_COLOR;
     }
 
-    public void onAfterRenderGui(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public void extractOverlay(GuiGraphicsExtractor guiGraphics) {
         if (OrthoViewHandler.INSTANCE.isActive() && this.overlayTicks > 0) {
             Minecraft minecraft = Minecraft.getInstance();
             Entity entity = minecraft.gameRenderer.mainCamera().entity();
             List<String> overlayInformation = this.getOverlayInformation(entity);
-            float alpha = Mth.clamp(
-                    (this.overlayTicks - deltaTracker.getGameTimeDeltaPartialTick(false)) / OVERLAY_FADE_START,
+            float alpha = Math.clamp(
+                    (this.overlayTicks - guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false)) / OVERLAY_FADE_START,
                     0.0F,
                     1.0F);
             this.renderLines(minecraft.font, guiGraphics, overlayInformation, alpha, true);

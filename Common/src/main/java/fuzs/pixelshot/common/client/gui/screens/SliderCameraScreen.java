@@ -3,7 +3,7 @@ package fuzs.pixelshot.common.client.gui.screens;
 import fuzs.pixelshot.common.Pixelshot;
 import fuzs.pixelshot.common.client.handler.OrthoViewHandler;
 import fuzs.puzzleslib.common.api.client.gui.v2.components.RangedSliderButton;
-import fuzs.puzzleslib.common.api.client.gui.v2.tooltip.TooltipBuilder;
+import fuzs.puzzleslib.common.api.client.gui.v3.tooltip.TooltipBuilder;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
@@ -84,7 +84,7 @@ public class SliderCameraScreen extends AbstractCameraScreen {
                     consumer.accept(supplier.get() + getCurrentIncrement());
                     sliderButton.setAbsoluteValue(supplier.get());
                 });
-        TooltipBuilder.create().setLines(getCurrentTooltipLines('+')).build(addWidget);
+        TooltipBuilder.create().messages(getCurrentTooltipLines('+')).build(addWidget);
         widgets.add(addWidget);
         AbstractWidget subtractWidget = new ImageButton(this.width / 2 - 154,
                 rowHeight,
@@ -95,7 +95,7 @@ public class SliderCameraScreen extends AbstractCameraScreen {
                     consumer.accept(supplier.get() - getCurrentIncrement());
                     sliderButton.setAbsoluteValue(supplier.get());
                 });
-        TooltipBuilder.create().setLines(getCurrentTooltipLines('-')).build(subtractWidget);
+        TooltipBuilder.create().messages(getCurrentTooltipLines('-')).build(subtractWidget);
         widgets.add(subtractWidget);
         widgets.add(this.createResetButton(rowHeight, () -> {
             consumer.accept(component.getDefaultValue());

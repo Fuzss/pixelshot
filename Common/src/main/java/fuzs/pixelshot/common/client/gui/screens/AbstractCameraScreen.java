@@ -15,7 +15,6 @@ import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 
 import java.util.*;
 import java.util.function.BiConsumer;
@@ -136,7 +135,7 @@ public abstract class AbstractCameraScreen extends Screen {
         this.focusModeActive = isFocusModeActive;
         for (GuiEventListener guiEventListener : this.children()) {
             if (guiEventListener instanceof AbstractWidget abstractWidget && !widgets.contains(abstractWidget)) {
-                abstractWidget.visible = !isFocusModeActive;
+                abstractWidget.setVisible(!isFocusModeActive);
             }
         }
 
@@ -144,8 +143,8 @@ public abstract class AbstractCameraScreen extends Screen {
     }
 
     private void setFocusModeButtons(AbstractWidget[] focusModeWidgets) {
-        focusModeWidgets[0].visible = !this.focusModeActive;
-        focusModeWidgets[1].visible = this.focusModeActive;
+        focusModeWidgets[0].setVisible(!this.focusModeActive);
+        focusModeWidgets[1].setVisible(this.focusModeActive);
     }
 
     protected AbstractWidget createResetButton(int rowHeight, Runnable runnable) {
@@ -159,17 +158,17 @@ public abstract class AbstractCameraScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (!this.focusModeActive) {
             guiGraphics.centeredText(this.font, COMPONENT_TITLE, this.width / 2, this.height / 6 - 15, -1);
         }
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
         if (!this.focusModeActive) {
-            super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+            super.extractBackground(guiGraphics);
         }
     }
 
@@ -192,8 +191,8 @@ public abstract class AbstractCameraScreen extends Screen {
         }
     }
 
-    static Supplier<List<? extends FormattedText>> getCurrentTooltipLines(char sign) {
-        return () -> Collections.singletonList(FormattedText.of(String.valueOf(sign) + getCurrentIncrement()));
+    static Supplier<List<Component>> getCurrentTooltipLines(char sign) {
+        return () -> Collections.singletonList(Component.literal(String.valueOf(sign) + getCurrentIncrement()));
     }
 
     protected enum Type {

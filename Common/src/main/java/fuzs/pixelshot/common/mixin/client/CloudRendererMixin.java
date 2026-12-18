@@ -18,11 +18,4 @@ abstract class CloudRendererMixin {
             callback.cancel();
         }
     }
-
-    @Inject(method = "renderOit", at = @At("HEAD"), cancellable = true)
-    public void renderOit(CallbackInfo callback) {
-        if (OrthoViewHandler.INSTANCE.isActive()) {
-            callback.cancel();
-        }
-    }
 }
