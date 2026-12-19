@@ -29,16 +29,22 @@ public class ClientConfig implements ConfigCore {
     public static class HighResolutionScreenshots implements ConfigCore {
         @Config(description = {
                 "Horizontal amount of pixels for high resolution screenshots.",
-                "Largest allowed value depends on current system and will crash when unsupported. If that happens enable tiled rendering."
+                "Largest allowed value depends on current system and will crash when unsupported. If that happens test another screenshot mode."
         })
         @Config.IntRange(min = 1)
         public int imageWidth = 3840;
         @Config(description = {
                 "Vertical amount of pixels for high resolution screenshots.",
-                "Largest allowed value depends on current system and will crash when unsupported. If that happens enable tiled rendering."
+                "Largest allowed value depends on current system and will crash when unsupported. If that happens test another screenshot mode."
         })
         @Config.IntRange(min = 1)
         public int imageHeight = 2160;
+        @Config(description = {
+                "High-resolution screenshot rendering mode.",
+                "RESIZE: Resizes the framebuffer to the target resolution in a single pass, but is limited by the maximum supported texture size.",
+                "ZOOM: Keeps the framebuffer at the current size and renders the screenshot in zoomed tiles, supporting higher resolutions at the cost of speed."
+        })
+        public HighResolutionMode screenshotMode = HighResolutionMode.RESIZE;
     }
 
     public static class PanoramicScreenshots implements ConfigCore {
@@ -48,5 +54,10 @@ public class ClientConfig implements ConfigCore {
         })
         @Config.IntRange(min = 1)
         public int tileResolutionScale = 10;
+    }
+
+    public enum HighResolutionMode {
+        RESIZE,
+        ZOOM
     }
 }

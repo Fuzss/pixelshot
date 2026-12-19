@@ -1,6 +1,7 @@
 package fuzs.pixelshot.common.mixin.client;
 
 import fuzs.pixelshot.common.client.handler.OrthoViewHandler;
+import fuzs.pixelshot.common.client.handler.ScreenshotHandler;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
@@ -25,11 +26,15 @@ abstract class GameRendererMixin {
                     ordinal = 0)
     public Matrix4f renderLevel(Matrix4f projectionMatrix, DeltaTracker deltaTracker) {
         if (OrthoViewHandler.INSTANCE.isActive()) {
-            return OrthoViewHandler.INSTANCE.createProjectionMatrix(this.minecraft,
+            projectionMatrix = OrthoViewHandler.INSTANCE.createProjectionMatrix(this.minecraft,
                     deltaTracker.getGameTimeDeltaPartialTick(true),
                     false);
-        } else {
-            return projectionMatrix;
         }
+
+        if (ScreenshotHandler.INSTANCE.isHugeScreenshotMode()) {
+            ScreenshotHandler.INSTANCE.applyProjectionMatrix(projectionMatrix);
+        }
+
+        return projectionMatrix;
     }
 }
