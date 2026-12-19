@@ -2,6 +2,7 @@ package fuzs.pixelshot.common.mixin.client;
 
 import com.mojang.blaze3d.ProjectionType;
 import fuzs.pixelshot.common.client.handler.OrthoViewHandler;
+import fuzs.pixelshot.common.client.handler.ScreenshotHandler;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import org.joml.Matrix4f;
@@ -30,6 +31,10 @@ abstract class GameRendererMixin {
                     this.minecraft,
                     this.minecraft.getDeltaTracker().getGameTimeDeltaPartialTick(true),
                     false);
+        }
+
+        if (ScreenshotHandler.INSTANCE.isHugeScreenshotMode()) {
+            ScreenshotHandler.INSTANCE.applyProjectionMatrix(projectionMatrix);
         }
 
         return projectionMatrix;
