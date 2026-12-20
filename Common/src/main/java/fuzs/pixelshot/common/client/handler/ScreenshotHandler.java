@@ -90,6 +90,7 @@ public class ScreenshotHandler {
                     Consumer<Component> callback = (Component component) -> minecraft.execute(() -> {
                         minecraft.gui.getChat().addClientSystemMessage(component);
                     });
+                    callback.accept(COMPONENT_SCREENSHOT_TAKE);
                     ClientConfig.HighResolutionMode mode = Pixelshot.CONFIG.get(ClientConfig.class).highResolutionScreenshots.screenshotMode;
                     this.setHugeScreenshotMode(mode);
                     try {
@@ -150,7 +151,6 @@ public class ScreenshotHandler {
             gameRenderer.renderLevel(DeltaTracker.ONE);
             String fileName = getFile(minecraft.gameDirectory, "huge_", ".png").getName();
             Screenshot.grab(minecraft.gameDirectory, fileName, target, 1, callback);
-            callback.accept(COMPONENT_SCREENSHOT_TAKE);
         } finally {
             window.setWidth(originalWidth);
             window.setHeight(originalHeight);
@@ -195,8 +195,9 @@ public class ScreenshotHandler {
                     int tileY = y;
                     int copyWidth = Math.min(tileWidth, imageWidth - tileX);
                     int copyHeight = Math.min(tileHeight, imageHeight - tileY);
-                    Screenshot.takeScreenshot(target,
-                            tile -> capture.addTile(tile, tileX, tileY, copyWidth, copyHeight));
+                    Screenshot.takeScreenshot(target, (NativeImage tile) -> {
+                        capture.addTile(tile, tileX, tileY, copyWidth, copyHeight);
+                    });
                     capture.pendingTiles++;
                 }
             }
