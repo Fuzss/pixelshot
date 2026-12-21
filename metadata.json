@@ -1,10 +1,10 @@
 {
-    "minecraft": "26.4",
+    "minecraft": "26.4.1",
     "mod": {
         "id": "pixelshot",
         "group": "fuzs.pixelshot",
         "name": "Pixelshot",
-        "version": "26.4.2",
+        "version": "26.4.3",
         "authors": [
             "BarracudaATA",
             "Fuzs",
